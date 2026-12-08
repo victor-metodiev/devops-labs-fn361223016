@@ -1,21 +1,19 @@
 # Service / Услугата
 
-> Fill in every TODO. / Попълнете всяко TODO.
-
 ## Purpose / Предназначение
 
-TODO: two or three sentences: what the service does and for whom. / две-три изречения: какво прави услугата и за кого.
+Услугата предоставя лек REST API интерфейс за създаване, разглеждане и управление на кратки текстови бележки. Предназначена е за разработчици и студенти, които тестват и автоматизират CI/CD процеси.
 
 ## Endpoints / Адреси
 
 | Method | Path | What it does / Какво прави |
 |---|---|---|
-| GET | /health | TODO |
-| GET | /version | TODO |
-| GET | /notes | TODO |
-| POST | /notes | TODO |
-| GET | /notes/{id} | TODO |
+| GET | /health | Проверява дали услугата работи и връща статус на здравето. |
+| GET | /version | Връща текущата версия на приложението. |
+| GET | /notes | Връща списък с всички записани бележки. |
+| POST | /notes | Създава нова бележка от подадените данни. |
+| GET | /notes/{id} | Връща конкретна бележка по нейния идентификатор `id`. |
 
 ## Dependencies / Зависимости
 
-TODO: what the service needs in order to run. / какво е нужно на услугата, за да работи.
+Услугата изисква Python 3 и библиотеките, описани в `requirements.txt`.
