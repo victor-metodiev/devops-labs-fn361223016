@@ -1,3 +1,5 @@
+[![CI](https://github.com/victor-metodiev/devops-labs-fn361223016/actions/workflows/ci.yml/badge.svg)](https://github.com/victor-metodiev/devops-labs-fn361223016/actions/workflows/ci.yml)
+
 # Notes API: учебно приложение за курса по DevOps
 
 **Български** · [English](#notes-api--devops-course-starter-app)
