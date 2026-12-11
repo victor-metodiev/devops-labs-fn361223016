@@ -52,3 +52,30 @@ docker inspect --format "{{.State.Health.Status}}" notes-api
 ```bash
 docker stop notes-api && docker rm notes-api
 ```
+
+## Стартиране с Compose
+
+Стартиране на приложението и базата данни във фонов режим (с изграждане на образа):
+```bash
+docker compose up -d --build
+```
+
+Проверка на статуса на услугите:
+```bash
+docker compose ps
+```
+
+Преглед на логовете на приложението или базата данни:
+```bash
+docker compose logs -f app
+docker compose logs db
+```
+
+Стартиране с допълнителния инструмент Adminer (профил `tools`):
+```bash
+docker compose --profile tools up -d
+```
+
+Спиране на услугите:
+- `docker compose down` — спира и премахва контейнерите и мрежата, но **запазва** именувания volume `pgdata` и данните в базата.
+- `docker compose down -v` — спира контейнерите и **изтрива включително volumes** (`-v`), при което всички записи в базата данни се изчистват.
