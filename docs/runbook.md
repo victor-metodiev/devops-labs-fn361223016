@@ -29,3 +29,26 @@ pytest
 1. Проверете дали процесът на услугата работи и дали порт `8000` не е зает (`ss -tulpn | grep 8000`).
 2. Прегледайте логовете в терминала за грешки при стартиране или липсващи зависимости.
 3. Изпълнете `curl -i http://localhost:8000/health` и `pytest`, за да локализирате проблема.
+
+## Стартиране с Docker
+
+Изграждане на образа:
+```bash
+docker build -t notes-api:0.3.0 .
+```
+
+Стартиране на контейнера във фонов режим:
+```bash
+docker run -d --name notes-api -p 8000:8000 notes-api:0.3.0
+```
+
+Преглед на логовете и здравния статус:
+```bash
+docker logs -f notes-api
+docker inspect --format "{{.State.Health.Status}}" notes-api
+```
+
+Спиране и премахване на контейнера:
+```bash
+docker stop notes-api && docker rm notes-api
+```
