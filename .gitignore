@@ -24,3 +24,5 @@ venv/
 
 # MkDocs build output
 site/
+.terraform/
+*.tfstate*
