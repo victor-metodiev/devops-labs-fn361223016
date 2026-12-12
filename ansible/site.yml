@@ -60,3 +60,52 @@
       ansible.builtin.service:
         name: postgresql
         state: restarted
+
+- name: Configure web servers
+  hosts: web
+  become: true
+  vars:
+    database_url: postgresql://notes:notes_password@db:5432/notes
+  tasks:
+    - name: Install web server dependencies
+      ansible.builtin.apt:
+        name:
+          - python3-venv
+          - python3-packaging
+          - git
+        state: present
+
+    - name: Clone notes repository
+      ansible.builtin.git:
+        repo: https://github.com/victor-metodiev/devops-labs-fn361223016.git
+        dest: /opt/notes
+        version: main
+        force: true
+      notify: Restart notes
+
+    - name: Install Python requirements in virtualenv
+      ansible.builtin.pip:
+        requirements: /opt/notes/requirements.txt
+        virtualenv: /opt/notes/.venv
+        virtualenv_command: python3 -m venv
+
+    - name: Install systemd service unit
+      ansible.builtin.template:
+        src: templates/notes.service.j2
+        dest: /etc/systemd/system/notes.service
+        mode: "0644"
+      notify: Restart notes
+
+    - name: Start and enable notes service
+      ansible.builtin.systemd:
+        name: notes
+        state: started
+        enabled: true
+        daemon_reload: true
+
+  handlers:
+    - name: Restart notes
+      ansible.builtin.systemd:
+        name: notes
+        state: restarted
+        daemon_reload: true
